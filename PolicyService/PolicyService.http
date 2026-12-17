@@ -1,0 +1,59 @@
+@PolicyService_HostAddress = http://localhost:8082
+@CustomerId = 1
+@PolicyId = 1
+
+### Get all policies
+GET {{PolicyService_HostAddress}}/api/policies
+Accept: application/json
+
+### Get a policy
+GET {{PolicyService_HostAddress}}/api/policies/{{PolicyId}}
+Accept: application/json
+
+### Create a policy for an existing customer
+POST {{PolicyService_HostAddress}}/api/policies
+Content-Type: application/json
+
+{
+  "customerId": {{CustomerId}},
+  "policyType": "Auto",
+  "premium": 1200.00,
+  "deductible": 500.00,
+  "coverageLimit": 25000.00,
+  "startDate": "2026-01-01",
+  "endDate": "2027-01-01"
+}
+
+### Update a policy
+PUT {{PolicyService_HostAddress}}/api/policies/{{PolicyId}}
+Content-Type: application/json
+
+{
+  "id": {{PolicyId}},
+  "customerId": {{CustomerId}},
+  "policyType": "Auto",
+  "premium": 1250.00,
+  "deductible": 500.00,
+  "coverageLimit": 30000.00,
+  "startDate": "2026-01-01",
+  "endDate": "2027-01-01"
+}
+
+### Try to create a policy for a customer that does not exist
+POST {{PolicyService_HostAddress}}/api/policies
+Content-Type: application/json
+
+{
+  "customerId": 999999,
+  "policyType": "Auto",
+  "premium": 1200.00,
+  "deductible": 500.00,
+  "coverageLimit": 25000.00,
+  "startDate": "2026-01-01",
+  "endDate": "2027-01-01"
+}
+
+### Delete a policy
+DELETE {{PolicyService_HostAddress}}/api/policies/{{PolicyId}}
+
+###

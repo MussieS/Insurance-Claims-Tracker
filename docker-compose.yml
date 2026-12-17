@@ -1,0 +1,47 @@
+services:
+  customer-service:
+    build:
+      context: .
+      dockerfile: CustomerService/Dockerfile
+    ports:
+      - "8081:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ConnectionStrings__CustomerDatabase: "Data Source=/data/customer.db"
+    volumes:
+      - customer-data:/data
+
+  policy-service:
+    build:
+      context: .
+      dockerfile: PolicyService/Dockerfile
+    depends_on:
+      - customer-service
+    ports:
+      - "8082:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ConnectionStrings__PolicyDatabase: "Data Source=/data/policy.db"
+      CustomerService__BaseUrl: "http://customer-service:8080/"
+    volumes:
+      - policy-data:/data
+
+  claims-service:
+    build:
+      context: .
+      dockerfile: ClaimsService/Dockerfile
+    depends_on:
+      - policy-service
+    ports:
+      - "8083:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ConnectionStrings__ClaimsDatabase: "Data Source=/data/claims.db"
+      PolicyService__BaseUrl: "http://policy-service:8080/"
+    volumes:
+      - claims-data:/data
+
+volumes:
+  customer-data:
+  policy-data:
+  claims-data:

@@ -1,0 +1,16 @@
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+**/bin/
+**/obj/
+**/Debug/
+**/Release/
+**/TestResults/
+**/*.db
+**/*.db-*
+**/*.sqlite
+**/*.sqlite3

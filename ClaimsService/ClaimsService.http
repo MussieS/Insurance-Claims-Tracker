@@ -1,0 +1,24 @@
+@baseUrl = http://localhost:8083
+@claimId = 1
+
+### Retrieve all claims
+GET {{baseUrl}}/api/claims
+
+### Retrieve a claim
+GET {{baseUrl}}/api/claims/{{claimId}}
+
+### Submit a claim (payment and status are assigned by the service)
+POST {{baseUrl}}/api/claims
+Content-Type: application/json
+
+{
+  "policyId": 1,
+  "lossDate": "2025-06-15",
+  "lossAmount": 2500.00
+}
+
+### Approve a pending claim
+POST {{baseUrl}}/api/claims/{{claimId}}/approve
+
+### Reject a pending claim
+POST {{baseUrl}}/api/claims/{{claimId}}/reject

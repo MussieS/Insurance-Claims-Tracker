@@ -1,0 +1,15 @@
+.git/
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+**/bin/
+**/obj/
+**/Debug/
+**/Release/
+**/TestResults/
+**/*.db
+**/*.db-*
+**/*.sqlite
+**/*.sqlite3
